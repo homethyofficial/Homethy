@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Homethy — Where Wellness Comes Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--pink:#FF2D87;--pink-dim:#d4206e;--black:#0A0A0A;--card:#111111;--card2:#161616;--border:#222222;--gray:#555;--lgray:#999;--text:#cccccc;--white:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--pink);border-radius:2px}
+.topbar{height:3px;background:linear-gradient(90deg,var(--pink),#ff85b8,var(--pink));width:100%;position:fixed;top:0;z-index:300}
+nav{position:fixed;top:3px;left:0;right:0;z-index:200;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:padding 0.3s}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-wordmark{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--white);letter-spacing:1px}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-cta{background:var(--pink);color:var(--white);padding:10px 22px;border-radius:100px;font-size:13px;font-weight:600;text-decoration:none;transition:all 0.2s;white-space:nowrap}
+.nav-cta:hover{background:var(--pink-dim);transform:translateY(-1px)}
+.hamburger{width:36px;height:36px;background:var(--card);border:1px solid var(--border);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.hbar{width:18px;height:2px;background:var(--white);border-radius:1px;transition:all 0.3s}
+.hamburger.open .hbar:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open .hbar:nth-child(2){opacity:0}
+.hamburger.open .hbar:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--black);z-index:150;display:flex;flex-direction:column;padding:100px 28px 40px;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1)}
+.mobile-menu.open{transform:translateX(0)}
+.menu-section-title{font-size:10px;font-weight:600;color:var(--pink);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;margin-top:32px}
+.menu-section-title:first-child{margin-top:0}
+.menu-link{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--white);font-size:18px;font-weight:600;transition:color 0.2s}
+.menu-link:hover{color:var(--pink)}
+.menu-link span{color:var(--pink)}
+.menu-cta{display:block;background:var(--pink);color:var(--white);padding:18px;border-radius:14px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;margin-top:40px}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 28px 80px;text-align:center;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,45,135,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,135,0.04) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.hero-glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(255,45,135,0.12) 0%,transparent 65%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,45,135,0.1);border:1px solid rgba(255,45,135,0.25);color:var(--pink);padding:6px 16px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px}
+.hero-pill::before{content:'';width:6px;height:6px;background:var(--pink);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,14vw,120px);color:var(--white);line-height:0.9;letter-spacing:2px;margin-bottom:8px}
+.hero-h1 em{color:var(--pink);font-style:normal;display:block}
+.hero-sub{font-size:17px;color:var(--lgray);line-height:1.7;max-width:500px;margin:24px auto 40px}
+.hero-sub strong{color:var(--white);font-weight:600}
+.hero-btn{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:var(--white);padding:18px 40px;border-radius:100px;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 0 60px rgba(255,45,135,0.35);transition:all 0.2s}
+.hero-btn:hover{background:var(--pink-dim);transform:translateY(-2px)}
+.hero-note{margin-top:14px;font-size:13px;color:var(--gray)}
+.hero-note span{color:var(--pink);font-weight:600}
+.hero-stats{display:flex;margin-top:64px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{flex:1;padding:24px 16px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--white);line-height:1}
+.stat-n em{color:var(--pink);font-style:normal}
+.stat-l{font-size:11px;color:var(--gray);margin-top:4px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.sec{padding:88px 28px}
+.sec-in{max-width:720px;margin:0 auto}
+.sec-tag{font-size:10px;font-weight:600;color:var(--pink);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.sec-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,8vw,72px);color:var(--white);line-height:0.95;letter-spacing:1px;margin-bottom:14px}
+.sec-h em{color:var(--pink);font-style:normal}
+.sec-sub{font-size:16px;color:var(--lgray);line-height:1.7;max-width:500px}
+.prob-cards{display:flex;flex-direction:column;margin-top:48px;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.prob-card{border-bottom:1px solid var(--border)}
+.prob-card:last-child{border-bottom:none}
+.prob-header{display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer;transition:background 0.2s;user-select:none}
+.prob-header:hover{background:rgba(255,45,135,0.04)}
+.prob-num{width:28px;height:28px;border-radius:50%;background:var(--pink);color:var(--white);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.prob-card:not(:first-child) .prob-num{background:var(--card2);color:var(--lgray);border:1px solid var(--border)}
+.prob-title{flex:1;font-size:15px;font-weight:600;color:var(--white)}
+.prob-room{font-size:10px;font-weight:600;color:var(--pink);letter-spacing:1px;text-transform:uppercase;flex-shrink:0;margin-right:8px}
+.prob-chevron{width:18px;height:18px;color:var(--gray);transition:transform 0.3s;flex-shrink:0}
+.prob-card.open .prob-chevron{transform:rotate(180deg)}
+.prob-card.open .prob-header{background:rgba(255,45,135,0.06)}
+.prob-body{max-height:0;overflow:hidden;transition:max-height 0.45s cubic-bezier(0.22,1,0.36,1)}
+.prob-card.open .prob-body{max-height:600px}
+.prob-body-inner{padding:0 22px 22px;display:flex;flex-direction:column;gap:12px}
+.prob-why{font-size:14px;color:var(--lgray);line-height:1.7;padding:14px 16px;background:var(--card2);border-radius:10px;border-left:3px solid var(--pink)}
+.prob-fix-label{font-size:10px;color:var(--pink);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.prob-fix-text{font-size:14px;color:var(--text);line-height:1.6}
+.prob-science{font-size:12px;color:var(--gray);line-height:1.6;font-style:italic}
+.steps-list{display:flex;flex-direction:column;margin-top:48px;position:relative}
+.steps-list::before{content:'';position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--pink),rgba(255,45,135,0.1))}
+.step-item{display:flex;gap:20px;padding:20px 0;position:relative}
+.step-dot{width:40px;height:40px;border-radius:50%;background:var(--card);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1}
+.step-item:first-child .step-dot{border-color:var(--pink);background:rgba(255,45,135,0.1)}
+.step-num-label{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--pink)}
+.step-item:not(:first-child) .step-num-label{color:var(--lgray)}
+.step-content{padding-top:8px}
+.step-title{font-size:15px;font-weight:600;color:var(--white);margin-bottom:4px}
+.step-desc{font-size:13px;color:var(--lgray);line-height:1.6}
+.product-card{background:var(--card);border:1px solid rgba(255,45,135,0.3);border-radius:20px;padding:36px 28px;position:relative;overflow:hidden;margin-top:48px;box-shadow:0 0 80px rgba(255,45,135,0.07)}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pink),#ff85b8,var(--pink))}
+.product-badge{display:inline-block;background:rgba(255,45,135,0.12);border:1px solid rgba(255,45,135,0.25);color:var(--pink);font-size:10px;font-weight:600;padding:5px 14px;border-radius:100px;letter-spacing:1px;margin-bottom:20px}
+.product-name{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);letter-spacing:1px;margin-bottom:6px}
+.product-price{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--pink);line-height:1;margin-bottom:6px}
+.product-price sub{font-size:24px;font-family:'Sora',sans-serif;font-weight:400;vertical-align:super}
+.product-once{font-size:13px;color:var(--gray);margin-bottom:28px}
+.product-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.product-features li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text);line-height:1.5}
+.product-features li::before{content:'✓';color:var(--pink);font-weight:700;flex-shrink:0;margin-top:1px}
+.product-btn{display:block;background:var(--pink);color:var(--white);padding:18px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;text-align:center;transition:all 0.2s;box-shadow:0 8px 40px rgba(255,45,135,0.3)}
+.product-btn:hover{background:var(--pink-dim);transform:translateY(-2px)}
+.product-note{text-align:center;font-size:12px;color:var(--gray);margin-top:14px}
+.product-note a{color:var(--pink);text-decoration:none}
+.rooms-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
+.room-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 18px;transition:border-color 0.2s,transform 0.2s}
+.room-card:hover{border-color:rgba(255,45,135,0.3);transform:translateY(-2px)}
+.room-emoji{font-size:28px;margin-bottom:12px}
+.room-name{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);margin-bottom:6px}
+.room-desc{font-size:12px;color:var(--gray);line-height:1.5}
+.room-count{margin-top:14px;font-size:10px;color:var(--pink);font-weight:600;letter-spacing:1px}
+.about-quote{background:var(--card);border:1px solid rgba(255,45,135,0.2);border-radius:16px;padding:28px;margin-top:32px}
+.about-quote-text{font-size:19px;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px}
+.about-quote-text em{color:var(--pink);font-style:normal}
+.about-quote-sub{font-size:14px;color:var(--lgray);line-height:1.7}
+.values-list{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.value-item{display:flex;align-items:flex-start;gap:14px;padding:16px;background:var(--card);border-radius:12px;border:1px solid var(--border)}
+.value-dot{width:8px;height:8px;background:var(--pink);border-radius:50%;flex-shrink:0;margin-top:5px}
+.value-title{font-size:14px;font-weight:600;color:var(--white);margin-bottom:3px}
+.value-desc{font-size:13px;color:var(--lgray);line-height:1.5}
+.canada-tag{margin-top:24px;padding:14px 16px;background:var(--card2);border-radius:10px;border:1px solid var(--border);display:flex;gap:10px;align-items:center}
+.canada-flag{font-size:20px}
+.canada-text strong{color:var(--white);display:block;margin-bottom:2px;font-size:14px}
+.canada-text{font-size:13px;color:var(--lgray)}
+.social-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
+.social-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 18px;text-decoration:none;transition:border-color 0.2s,transform 0.2s;display:block}
+.social-card:hover{border-color:var(--pink);transform:translateY(-3px)}
+.social-ico{width:44px;height:44px;border-radius:12px;margin-bottom:12px;display:flex;align-items:center;justify-content:center}
+.social-name{font-size:15px;font-weight:600;color:var(--white);margin-bottom:3px}
+.social-handle{font-size:12px;color:var(--pink);font-weight:600;margin-bottom:8px}
+.social-desc{font-size:12px;color:var(--gray);line-height:1.5}
+.manifesto{background:var(--pink);padding:80px 28px;text-align:center}
+.man-line{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,8vw,64px);color:var(--white);line-height:1.1;margin-bottom:6px;opacity:0;transform:translateY(20px);transition:opacity 0.5s,transform 0.5s;letter-spacing:1px}
+.man-line.dim{color:rgba(255,255,255,0.3)}
+.man-line.visible{opacity:1;transform:translateY(0)}
+.man-sub{margin-top:32px;font-size:16px;color:rgba(255,255,255,0.5)}
+.cta-banner{padding:72px 28px;text-align:center;background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cta-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,8vw,64px);color:var(--white);line-height:0.95;letter-spacing:1px;margin-bottom:14px}
+.cta-h em{color:var(--pink);font-style:normal}
+.cta-sub{font-size:15px;color:var(--lgray);margin-bottom:32px;line-height:1.6}
+.contact-cards{display:flex;flex-direction:column;gap:10px;margin-top:40px}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;align-items:flex-start;gap:14px}
+.contact-ico{font-size:22px;flex-shrink:0}
+.contact-title{font-size:14px;font-weight:600;color:var(--white);margin-bottom:3px}
+.contact-desc{font-size:12px;color:var(--gray);margin-bottom:8px;line-height:1.5}
+.contact-link{color:var(--pink);font-size:13px;font-weight:600;text-decoration:none}
+footer{background:var(--black);border-top:1px solid var(--border);padding:48px 28px 32px}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.footer-brand-name{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);letter-spacing:1px}
+.footer-tagline{font-size:13px;color:var(--gray);margin-bottom:36px;line-height:1.5}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:36px}
+.footer-col-title{font-size:10px;font-weight:600;color:var(--pink);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:7px}
+.footer-links a{color:var(--gray);text-decoration:none;font-size:13px;transition:color 0.2s}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{padding-top:20px;border-top:1px solid var(--border);font-size:11px;color:var(--gray);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg width="28" height="32" viewBox="0 0 44 50" fill="none"><rect x="0" y="4" width="9" height="46" fill="white"/><rect x="35" y="4" width="9" height="46" fill="white"/><rect x="9" y="16" width="26" height="20" fill="#FF2D87"/><polygon points="5,16 22,0 39,16" fill="#FF2D87"/><rect x="17.5" y="26" width="9" height="10" rx="1" fill="#0A0A0A"/><polyline points="10,22 14,22 16,18 19,26 22,20 25,22 34,22" stroke="#0A0A0A" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+    <span class="nav-wordmark">HOMETHY</span>
+  </a>
+  <div class="nav-right">
+    <a href="https://homethy.gumroad.com/l/homethy-full-scan" target="_blank" class="nav-cta">Scan My Home →</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <div class="hbar"></div><div class="hbar"></div><div class="hbar"></div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="menu-section-title">Navigate</div>
+  <a href="#problem" class="menu-link" onclick="closeMenu()">The Problem <span>→</span></a>
+  <a href="#scan" class="menu-link" onclick="closeMenu()">How It Works <span>→</span></a>
+  <a href="#rooms" class="menu-link" onclick="closeMenu()">What We Scan <span>→</span></a>
+  <a href="#about" class="menu-link" onclick="closeMenu()">About Homethy <span>→</span></a>
+  <div class="menu-section-title">Connect</div>
+  <a href="https://instagram.com/homethy_official" target="_blank" class="menu-link" onclick="closeMenu()">Instagram <span>↗</span></a>
+  <a href="https://tiktok.com/@homethy_official" target="_blank" class="menu-link" onclick="closeMenu()">TikTok <span>↗</span></a>
+  <a href="#contact" class="menu-link" onclick="closeMenu()">Contact <span>→</span></a>
+  <a href="https://homethy.gumroad.com/l/homethy-full-scan" target="_blank" class="menu-cta" onclick="closeMenu()">Scan My Home — CA$17 →</a>
+</div>
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-pill">Home Wellness · AI-Powered · Canada</div>
+    <h1 class="hero-h1">YOUR HOME IS<em>NOT AS SAFE</em>AS YOU THINK.</h1>
+    <p class="hero-sub">You optimize your diet, your training, your sleep. But <strong>nobody talks about the place you spend 60% of your life in.</strong> Homethy changes that.</p>
+    <a href="https://homethy.gumroad.com/l/homethy-full-scan" target="_blank" class="hero-btn">Scan My Home Now →</a>
+    <p class="hero-note">One-time · <span>CA$17</span> · Results in 2 minutes</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">25<em>+</em></div><div class="stat-l">Checkpoints</div></div>
+      <div class="stat"><div class="stat-n"><em>4</em></div><div class="stat-l">Rooms analyzed</div></div>
+      <div class="stat"><div class="stat-n">5<em>min</em></div><div class="stat-l">To complete</div></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="problem" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="sec-tag">The Hidden Risks</div>
+      <h2 class="sec-h">What your home<em>is doing to you.</em></h2>
+      <p class="sec-sub">These are the 4 most common and most overlooked home health risks. Tap each one to learn more.</p>
+    </div>
+    <div class="prob-cards reveal">
+      <div class="prob-card open" id="prob-1">
+        <div class="prob-header" onclick="toggleProb('prob-1')">
+          <div class="prob-num">1</div>
+          <div class="prob-title">Non-stick pans releasing microplastics</div>
+          <div class="prob-room">KITCHEN</div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="prob-body">
+          <div class="prob-body-inner">
+            <div class="prob-why">When Teflon-coated pans are heated above 260°C — which happens during normal cooking — the PTFE coating breaks down and releases microplastic particles directly into your food.</div>
+            <div class="prob-fix-label">The Science</div>
+            <div class="prob-science">PFAS chemicals are called "forever chemicals" because they accumulate in the body and never break down. Studies link PFAS exposure to thyroid disruption, hormonal imbalance, and immune suppression. The EU has moved to ban many PFAS compounds in cookware by 2025.</div>
+            <div class="prob-fix-label">The Fix</div>
+            <div class="prob-fix-text">Switch to cast iron, stainless steel, or carbon steel. A well-seasoned cast iron pan is naturally non-stick, contains zero coating, and lasts a lifetime.</div>
+          </div>
+        </div>
+      </div>
+      <div class="prob-card" id="prob-2">
+        <div class="prob-header" onclick="toggleProb('prob-2')">
+          <div class="prob-num">2</div>
+          <div class="prob-title">Chlorine in your shower water</div>
+          <div class="prob-room">BATHROOM</div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="prob-body">
+          <div class="prob-body-inner">
+            <div class="prob-why">Municipal water is treated with chlorine — but when you shower in hot water, these chemicals are absorbed through your skin and inhaled as steam in much higher concentrations than drinking.</div>
+            <div class="prob-fix-label">The Science</div>
+            <div class="prob-science">Research suggests a 10-minute hot shower exposes the body to more chlorine than drinking 8 glasses of tap water. Chlorine strips the skin microbiome and worsens eczema, dry skin, and respiratory issues.</div>
+            <div class="prob-fix-label">The Fix</div>
+            <div class="prob-fix-text">A vitamin C shower filter attaches to your existing showerhead and neutralizes chlorine before it touches your skin. Installs in under 2 minutes. Costs $25–65.</div>
+          </div>
+        </div>
+      </div>
+      <div class="prob-card" id="prob-3">
+        <div class="prob-header" onclick="toggleProb('prob-3')">
+          <div class="prob-num">3</div>
+          <div class="prob-title">Synthetic bedding against your skin 8h/night</div>
+          <div class="prob-room">BEDROOM</div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="prob-body">
+          <div class="prob-body-inner">
+            <div class="prob-why">Most polyester bedding is treated with formaldehyde-based coatings, optical brighteners, and synthetic dyes — and you spend 7–9 hours with this against your skin every night.</div>
+            <div class="prob-fix-label">The Science</div>
+            <div class="prob-science">Synthetic fabrics trap heat and moisture, disrupting sleep temperature regulation — a leading cause of poor sleep quality. GOTS-certified organic cotton prohibits toxic dyes, bleach, and chemical treatment at every stage of production.</div>
+            <div class="prob-fix-label">The Fix</div>
+            <div class="prob-fix-text">Switch to GOTS-certified organic cotton or linen bedding. Look for the GOTS certification specifically — not just "natural" or "organic" marketing claims.</div>
+          </div>
+        </div>
+      </div>
+      <div class="prob-card" id="prob-4">
+        <div class="prob-header" onclick="toggleProb('prob-4')">
+          <div class="prob-num">4</div>
+          <div class="prob-title">Scented candles and hormone disruption</div>
+          <div class="prob-room">AIR & LIGHT</div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="prob-body">
+          <div class="prob-body-inner">
+            <div class="prob-why">Most scented candles are made from paraffin wax — a petroleum byproduct. When burned, paraffin releases benzene and toluene, both known carcinogens, into your indoor air.</div>
+            <div class="prob-fix-label">The Science</div>
+            <div class="prob-science">"Fragrance" on a label can hide up to 3,000 undisclosed chemical compounds. Many are phthalates — endocrine disruptors that interfere with hormones. The EPA classifies indoor air as 2–5x more polluted than outdoor air on average.</div>
+            <div class="prob-fix-label">The Fix</div>
+            <div class="prob-fix-text">Switch to 100% beeswax or soy candles with pure essential oils. Open windows for 10 minutes daily. A HEPA air purifier removes 99.97% of particulate matter from indoor air.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="scan">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="sec-tag">How It Works</div>
+      <h2 class="sec-h">Simple. Fast.<em>Real results.</em></h2>
+      <p class="sec-sub">25 questions. AI analysis. Your personalized home health score delivered to your inbox in minutes.</p>
+    </div>
+    <div class="steps-list reveal">
+      <div class="step-item"><div class="step-dot"><span class="step-num-label">01</span></div><div class="step-content"><div class="step-title">Buy & Access Instantly</div><div class="step-desc">One-time payment of CA$17. No account needed. Instant access to the scan form.</div></div></div>
+      <div class="step-item"><div class="step-dot"><span class="step-num-label">02</span></div><div class="step-content"><div class="step-title">Answer 25 Questions</div><div class="step-desc">A fast checklist covering your kitchen, bedroom, bathroom, and air quality. Under 5 minutes.</div></div></div>
+      <div class="step-item"><div class="step-dot"><span class="step-num-label">03</span></div><div class="step-content"><div class="step-title">AI Analyzes Your Home</div><div class="step-desc">GPT-4 analyzes your answers and calculates a personalized health score based on 25+ risk factors.</div></div></div>
+      <div class="step-item"><div class="step-dot"><span class="step-num-label">04</span></div><div class="step-content"><div class="step-title">Get Your Score (0–100)</div><div class="step-desc">Your Homethy Score arrives in your inbox with a room-by-room breakdown — within 2 minutes.</div></div></div>
+      <div class="step-item"><div class="step-dot"><span class="step-num-label">05</span></div><div class="step-content"><div class="step-title">Receive Your Action Plan</div><div class="step-desc">A prioritized list of fixes with a vetted product recommendation for every issue found.</div></div></div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-badge">ONE-TIME · NO SUBSCRIPTION</div>
+      <div class="product-name">The Homethy Home Scan</div>
+      <div class="product-price"><sub>CA$</sub>17</div>
+      <div class="product-once">One-time payment. Instant access.</div>
+      <ul class="product-features">
+        <li>All 4 rooms analyzed — kitchen, bedroom, bathroom, air & light</li>
+        <li>Your overall Homethy Score from 0 to 100</li>
+        <li>Score breakdown per room</li>
+        <li>Personalized action plan sorted by health impact</li>
+        <li>Vetted product recommendation for every issue found</li>
+        <li>Results delivered to your inbox in under 2 minutes</li>
+      </ul>
+      <a href="https://homethy.gumroad.com/l/homethy-full-scan" target="_blank" class="product-btn">Scan My Home Now →</a>
+      <p class="product-note">Questions? <a href="mailto:homethyofficial@gmail.com">homethyofficial@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="rooms" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="sec-tag">What We Scan</div>
+      <h2 class="sec-h">Every room.<em>Every risk.</em></h2>
+      <p class="sec-sub">25 checkpoints across 4 rooms. We find what most people never think to check.</p>
+    </div>
+    <div class="rooms-grid reveal">
+      <div class="room-card"><div class="room-emoji">🍳</div><div class="room-name">KITCHEN</div><div class="room-desc">Cookware, cutting boards, containers, water filtration, plastics.</div><div class="room-count">8 CHECKPOINTS</div></div>
+      <div class="room-card"><div class="room-emoji">🛏</div><div class="room-name">BEDROOM</div><div class="room-desc">Bedding, pillows, EMF exposure, light quality, air fresheners.</div><div class="room-count">6 CHECKPOINTS</div></div>
+      <div class="room-card"><div class="room-emoji">🚿</div><div class="room-name">BATHROOM</div><div class="room-desc">Shower filter, personal care, cleaning agents, oral health.</div><div class="room-count">7 CHECKPOINTS</div></div>
+      <div class="room-card"><div class="room-emoji">💨</div><div class="room-name">AIR & LIGHT</div><div class="room-desc">Candles, air fresheners, purifiers, blue light, red light.</div><div class="room-count">6 CHECKPOINTS</div></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="about">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="sec-tag">About Homethy</div>
+      <h2 class="sec-h">Wellness starts<em>at home.</em></h2>
+      <p class="sec-sub">We started Homethy because the most health-conscious people we knew were obsessing over supplements and gym routines — while ignoring the space they spent 60% of their lives in.</p>
+    </div>
+    <div class="about-quote reveal">
+      <div class="about-quote-text">We believe wellness doesn't end at the gym door. It begins the moment you <em>walk into your home.</em></div>
+      <div class="about-quote-sub">Homethy is the first brand focused entirely on making your home as healthy as your lifestyle. We identify the hidden stressors — and show you exactly what to do about them. No fearmongering. Just facts, fixes, and vetted products.</div>
+    </div>
+    <div class="values-list reveal">
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Honest, not fearful</div><div class="value-desc">We share facts, not scare tactics. Every claim is backed and balanced.</div></div></div>
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Accessible, not extreme</div><div class="value-desc">You don't need a $10,000 budget. Small swaps make real differences.</div></div></div>
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">For everyone</div><div class="value-desc">Home wellness isn't a gender thing. It's a health thing.</div></div></div>
+    </div>
+    <div class="canada-tag reveal">
+      <div class="canada-flag">🍁</div>
+      <div class="canada-text"><strong>Based in Canada</strong>Serving health-conscious people worldwide.</div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="sec-tag">Community</div>
+      <h2 class="sec-h">Follow the<em>movement.</em></h2>
+      <p class="sec-sub">Daily home wellness content. Real swaps, real scores, real impact.</p>
+    </div>
+    <div class="social-cards reveal">
+      <a href="https://instagram.com/homethy_official" target="_blank" class="social-card">
+        <div class="social-ico" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="rgba(0,0,0,0.5)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="rgba(0,0,0,0.5)" stroke-width="2"/></svg></div>
+        <div class="social-name">Instagram</div>
+        <div class="social-handle">@homethy_official</div>
+        <div class="social-desc">Daily swaps, score reveals, room tours and home health facts.</div>
+      </a>
+      <a href="https://tiktok.com/@homethy_official" target="_blank" class="social-card">
+        <div class="social-ico" style="background:#000;border:1px solid #333"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FF2D87"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.33a8.27 8.27 0 004.84 1.56V7.44a4.85 4.85 0 01-1.07-.75z"/></svg></div>
+        <div class="social-name">TikTok</div>
+        <div class="social-handle">@homethy_official</div>
+        <div class="social-desc">Short reels on home toxins, quick swaps, and score reveals.</div>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="manifesto">
+  <div style="max-width:600px;margin:0 auto">
+    <div class="man-line">WE BELIEVE WELLNESS</div>
+    <div class="man-line dim">DOESN'T END</div>
+    <div class="man-line">AT THE GYM DOOR.</div>
+    <div class="man-line dim" style="margin-top:12px">WE BELIEVE SMALL SWAPS</div>
+    <div class="man-line">ARE POWERFUL.</div>
+    <div class="man-line dim" style="margin-top:12px">WE BELIEVE IN HONESTY</div>
+    <div class="man-line">OVER HYPE.</div>
+    <div class="man-sub">This is Homethy.</div>
+  </div>
+</section>
+<section class="cta-banner">
+  <h2 class="cta-h reveal">Ready to find out your<em>Home Score?</em></h2>
+  <p class="cta-sub reveal">25 questions. 5 minutes. Results in your inbox instantly.</p>
+  <a href="https://homethy.gumroad.com/l/homethy-full-scan" target="_blank" class="hero-btn reveal">Scan My Home — CA$17 →</a>
+</section>
+<section class="sec" id="contact" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="sec-tag">Contact</div>
+      <h2 class="sec-h">Get in<em>touch.</em></h2>
+      <p class="sec-sub">Questions about your scan, partnerships, or press — we're here.</p>
+    </div>
+    <div class="contact-cards reveal">
+      <div class="contact-card"><div class="contact-ico">📧</div><div><div class="contact-title">General Questions</div><div class="contact-desc">Scan support, questions, and anything else.</div><a href="mailto:homethyofficial@gmail.com" class="contact-link">homethyofficial@gmail.com</a></div></div>
+      <div class="contact-card"><div class="contact-ico">📸</div><div><div class="contact-title">Instagram DM</div><div class="contact-desc">Fastest response — we read every message.</div><a href="https://instagram.com/homethy_official" target="_blank" class="contact-link">@homethy_official</a></div></div>
+      <div class="contact-card"><div class="contact-ico">🤝</div><div><div class="contact-title">Partnerships</div><div class="contact-desc">Interested in collaborating or being featured?</div><a href="mailto:homethyofficial@gmail.com" class="contact-link">homethyofficial@gmail.com</a></div></div>
+      <div class="contact-card"><div class="contact-ico">📰</div><div><div class="contact-title">Press</div><div class="contact-desc">Media inquiries and press kit requests welcome.</div><a href="mailto:homethyofficial@gmail.com" class="contact-link">homethyofficial@gmail.com</a></div></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">
+    <svg width="20" height="24" viewBox="0 0 44 50" fill="none"><rect x="0" y="4" width="9" height="46" fill="white"/><rect x="35" y="4" width="9" height="46" fill="white"/><rect x="9" y="16" width="26" height="20" fill="#FF2D87"/><polygon points="5,16 22,0 39,16" fill="#FF2D87"/><rect x="17.5" y="26" width="9" height="10" rx="1" fill="#0A0A0A"/><polyline points="10,22 14,22 16,18 19,26 22,20 25,22 34,22" stroke="#0A0A0A" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+    <span class="footer-brand-name">HOMETHY</span>
+  </div>
+  <p class="footer-tagline">The first brand that makes your home as healthy as your lifestyle.<br>Where wellness comes home.</p>
+  <div class="footer-cols">
+    <div><div class="footer-col-title">Product</div><ul class="footer-links"><li><a href="https://homethy.gumroad.com/l/homethy-full-scan" target="_blank">Home Scan — CA$17</a></li></ul></div>
+    <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:homethyofficial@gmail.com">Press</a></li><li><a href="mailto:homethyofficial@gmail.com">Partnerships</a></li></ul></div>
+    <div><div class="footer-col-title">Community</div><ul class="footer-links"><li><a href="https://instagram.com/homethy_official" target="_blank">Instagram</a></li><li><a href="https://tiktok.com/@homethy_official" target="_blank">TikTok</a></li></ul></div>
+    <div><div class="footer-col-title">Legal</div><ul class="footer-links"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Affiliate Disclosure</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2024 Homethy. All rights reserved. Based in Canada. Where wellness comes home.</div>
+</footer>
+<script>
+function toggleMenu(){const m=document.getElementById('mobileMenu'),h=document.getElementById('hamburger');m.classList.toggle('open');h.classList.toggle('open');document.body.style.overflow=m.classList.contains('open')?'hidden':'';}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');document.getElementById('hamburger').classList.remove('open');document.body.style.overflow='';}
+function toggleProb(id){const c=document.getElementById(id),o=c.classList.contains('open');document.querySelectorAll('.prob-card').forEach(x=>x.classList.remove('open'));if(!o)c.classList.add('open');}
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}})},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+const mio=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.man-line').forEach((l,i)=>setTimeout(()=>l.classList.add('visible'),i*100));mio.disconnect()}})},{threshold:0.2});
+const ms=document.querySelector('.manifesto');if(ms)mio.observe(ms);
+window.addEventListener('scroll',()=>{document.getElementById('nav').style.padding=window.scrollY>40?'12px 28px':'16px 28px';});
+</script>
+</body>
+</html>
